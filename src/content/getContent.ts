@@ -6,8 +6,10 @@ import { siteContentQuery } from "@/sanity/queries";
 import { fallbackContent } from "./fallback";
 import type { SiteContent } from "./types";
 
-/** Délai max (en secondes) avant qu'une modification apparaisse si le webhook n'est pas configuré. */
-export const CONTENT_REVALIDATE_SECONDS = 60;
+/** Délai max (en secondes) avant qu'une modification apparaisse si le webhook n'est pas configuré.
+ *  (15 décembre 2026) 1 h au lieu de 60 s : la vigie du QG visite la page toutes les 5 min, et chaque visite après
+ *  60 s la faisait recalculer (calcul Vercel facturé). Le webhook /api/revalidate rafraîchit tout de suite s'il est branché. */
+export const CONTENT_REVALIDATE_SECONDS = 3600;
 export const CONTENT_CACHE_TAG = "sanity";
 
 export type Locale = "fr" | "en";
