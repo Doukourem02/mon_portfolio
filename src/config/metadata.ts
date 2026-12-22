@@ -12,14 +12,6 @@ export const metaData: Metadata = {
       "Mohamed DOUKOURE | Full Stack Developer — Web & Mobile | UI/UX Designer",
     description:
       "Découvrez Mohamed DOUKOURE, développeur Full Stack passionné par la création d'expériences numériques exceptionnelles. Spécialisé dans le développement web et mobile avec TypeScript, Node.js, Next.js, React et les technologies modernes, combinant expertise technique et sens du design pour concevoir des applications performantes, intuitives et esthétiques.",
-    images: [
-      {
-        url: "/image.webp",
-        alt: "Mohamed DOUKOURE | Full-Stack Web Developer",
-        height: 630,
-        width: 1200,
-      },
-    ],
   },
   title:
     "Mohamed DOUKOURE | Full Stack Developer — Web & Mobile | UI/UX Designer",
