@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { slugify } from "@/lib/utils";
 import { client } from "@/sanity/client";
 import { isSanityConfigured } from "@/sanity/env";
 import { imageUrl } from "@/sanity/image";
@@ -77,6 +78,7 @@ function buildContent(data: any, locale: Locale): SiteContent {
       const image = imageUrl(project.mainImage) || gallery[0] || "";
       return {
         title: project.title ?? "",
+        slug: slugify(project.title ?? ""),
         description: tr(project, "description", locale) ?? "",
         image,
         // Sans captures, l'image principale sert de galerie… sauf s'il y a une vidéo (c'est alors sa couverture).

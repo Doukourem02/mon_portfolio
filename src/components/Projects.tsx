@@ -4,17 +4,47 @@ import { useT } from "@/i18n/LocaleProvider";
 import type { Project } from "@/content/types";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useRef } from "react";
 import { FiArrowUpRight, FiCode, FiExternalLink, FiGithub, FiPlay } from "react-icons/fi";
 import { ProjectDetail } from "./ProjectDetail";
 import { TechBadge } from "./TechBadge";
+import { projectPath } from "@/lib/utils";
 
 /** Nombre de technologies affichées sur une carte (les autres : « +N », toutes dans la fiche). */
 const CARD_TECH_LIMIT = 6;
-import { useState } from "react";
 
 export function Projects({ projects }: { projects: Project[] }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  // La fiche ouverte se lit dans l'adresse (/projets/<slug>) : on peut donc partager le lien d'un projet,
+  // et le bouton « retour » du navigateur referme la fiche.
+  const pathname = usePathname();
+  const found = projects.findIndex((project) => project.slug && projectPath(project.slug) === pathname);
+  const openIndex = found === -1 ? null : found;
   const t = useT();
+
+  // Vrai quand la fiche a été ouverte depuis la page (et non par un lien direct).
+  const openedHere = useRef(false);
+
+  /** Ouvre une fiche (nouvelle entrée d'historique) ou passe d'une fiche à l'autre (même entrée). */
+  const setOpenIndex = (index: number) => {
+    const path = projectPath(projects[index].slug);
+    if (openIndex === null) {
+      openedHere.current = true;
+      window.history.pushState(null, "", path);
+    } else {
+      window.history.replaceState(null, "", path);
+    }
+  };
+
+  /** Referme la fiche : retour à l'entrée précédente, ou à l'accueil si on est arrivé par un lien direct. */
+  const closeProject = () => {
+    if (openedHere.current) {
+      openedHere.current = false;
+      window.history.back();
+    } else {
+      window.history.replaceState(null, "", "/");
+    }
+  };
 
   const handleProjectKeyDown = (index: number, e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -182,7 +212,7 @@ export function Projects({ projects }: { projects: Project[] }) {
         projects={projects}
         index={openIndex}
         onChange={setOpenIndex}
-        onClose={() => setOpenIndex(null)}
+        onClose={closeProject}
       />
     </div>
   );

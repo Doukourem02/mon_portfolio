@@ -1,3 +1,4 @@
+import { slugify } from "@/lib/utils";
 import {
   certifications,
   githubSection,
@@ -34,6 +35,7 @@ export const fallbackContent: SiteContent = {
   skills,
   projects: projects.map(({ technologies, ...project }) => ({
     ...project,
+    slug: slugify(project.title),
     galleryImages: project.galleryImages ?? [],
     techStack: skills.filter((skill) => technologies.includes(skill.name)),
   })),

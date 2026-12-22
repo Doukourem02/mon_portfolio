@@ -20,6 +20,8 @@ export interface ProjectVideo {
 
 export interface Project {
   title: string;
+  /** Morceau d'adresse de la fiche (/projets/<slug>), déduit du titre. */
+  slug: string;
   description: string;
   image: string;
   galleryImages: string[];
