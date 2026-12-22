@@ -42,7 +42,7 @@ export function Header({ name }: { name: string }) {
       <nav className="w-full flex items-center justify-between gap-3">
         <div className="text-white flex gap-2 items-center min-w-0">
           <Link href="/" className="flex items-center shrink-0">
-            <Image src="/logo.ico" alt={`${name} logo`} className="rounded-full h-12 w-12" width={72} height={72} />
+            <Image src="/logo.webp" alt={`${name} logo`} className="rounded-full h-12 w-12" width={72} height={72} />
           </Link>
           <Link href="/cv" className="text-base sm:text-lg hover:text-blue-400 transition-colors truncate">
             Curriculum.Vitae
